@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #150833;
+  --color-indigo: #4a22ff;
+  --color-lime: #e2ff1f;
+  --color-pink: #ff2a8d;
+}
+
+@theme inline {
+  --font-sans: var(--font-rubik), system-ui, sans-serif;
+  --font-display: var(--font-chango), "Arial Black", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+  body {
+    background: var(--color-ink);
+    overflow-x: clip;
+  }
+  :focus-visible {
+    outline: 4px solid #fff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 10px var(--color-ink);
+  }
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-lime);
+  }
+}
+
+@utility gutter {
+  width: 100%;
+  max-width: 1400px;
+  margin-inline: auto;
+  padding-inline: max(5vw, 16px);
+}
+
+@utility btn {
+  display: inline-flex;
+  min-height: 52px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 999px;
+  padding: 10px 24px;
+  font-weight: 800;
+  transition: transform 0.18s cubic-bezier(0.2, 1.8, 0.4, 1);
+  &:hover {
+    transform: scale(1.07) rotate(-2deg);
+  }
+  &:active {
+    transform: scale(0.93);
+  }
+}
+
+/* Sticker lettering: the outline keeps it readable on any ink color. */
+@utility sticker {
+  color: #fff;
+  -webkit-text-stroke: 0.15em var(--color-ink);
+  paint-order: stroke fill;
+}
+
+.letter {
+  display: inline-block;
+  rotate: var(--tilt);
+  animation: bop 1.1s ease-in-out infinite alternate;
+}
+.bob {
+  animation: bop 0.9s ease-in-out infinite alternate;
+}
+.wobble {
+  animation: wobble 5s ease-in-out infinite alternate;
+}
+.drips {
+  transform-origin: top;
+  animation: ooze 3.5s ease-in-out infinite alternate;
+}
+.tape {
+  animation: tape 40s linear infinite;
+}
+.pupils {
+  transform: translate(var(--look-x, 0), var(--look-y, 0));
+  transition: transform 0.12s;
+}
+
+@keyframes bop {
+  to {
+    transform: translateY(-4%) scale(1.02, 1.04);
+  }
+}
+@keyframes wobble {
+  to {
+    transform: rotate(9deg) scale(1.06);
+  }
+}
+@keyframes ooze {
+  to {
+    transform: scaleY(1.18);
+  }
+}
+@keyframes tape {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+html[data-chill] * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
